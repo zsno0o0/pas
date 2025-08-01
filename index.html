@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرسالة السرية 🔒</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 95%;
+            max-width: 400px;
+            padding: 25px;
+            text-align: center;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        .lock-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #e74c3c;
+        }
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        button {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+        #secretContent {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 0.5s;
+        }
+        #error {
+            color: #e74c3c;
+            margin-top: 10px;
+            font-size: 14px;
+            height: 18px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="lock-icon">🔒</div>
+        </h1>😈نعمل بسرية </h1>
+        <p>لو كان الكلب اسود لقتلته</p>
+        
+        <input type="password" id="passwordInput" placeholder="كلمة المرور هنا..." autocomplete="off">
+        <button onclick="checkPassword()">فتح الرسالة</button>
+        
+        <div id="error"></div>
+        
+        <div id="secretContent">
+            <h2>ام قرون</h2>
+            <p></p>هذه هي رسالتك السرية التي لا يمكن رؤيتها إلا بكلمة المرور الصحيحة.</p>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                <p>🌚هلو سمسم 
+😞 خرا عليكي مبدأيا يعني 
+تانيا شسمو الحياة خرا بدونك 
+تالتا انا مابحب اكون رومنسي وخرا ولا بحب الدراما 
+🌚بس كمان انسان منطقي وبفكر بواقعية 
+والواقع بقول انو اذا اليوم ماافترقنا  رح نفترق بكرا 
+😈فخرا عبكرا 
+المهم 🌚 دخيل طيزك المشوهة اولا تانيا حتى لو انشغلنا عن بعض وصار عنا ولاد وأحفاد بحس مارح انساكي 
+😞 تصدقي يابنت ابوكي الكويس 
+انو انا ماتركت حدا من شري بالانستا ولا وين ماكان 
+ماعمري هيك ارتحت لحدا قد ماارتحتلك 
+ انتي الوحيدة البنت الي حكيت معها وتعرفت عليها بالانستا وماكانت نيتي بالنهاية انيكها 😭😂 اخترت هالطريقة لارسل هالرسالة لانو عرفان مارح اقدر امسك لساني 
+🫥المهم بحبك جدن كثيرن ياجميلة ياأم قرون ياأم طيز مشوهة 
+🌜 اذا تزوجتي واجتك بنت سميها يحيى 
+😣💋</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CORRECT_PASSWORD = "ام قرون";
+        
+     
+        function checkPassword() {
+            const userInput = document.getElementById("passwordInput").value;
+            const errorElement = document.getElementById("error");
+            const secretContent = document.getElementById("secretContent");
+            
+            if (userInput === CORRECT_PASSWORD) {
+                secretContent.style.display = "block";
+                errorElement.textContent = "";
+                document.getElementById("passwordInput").value = "";
+            } else {
+                secretContent.style.display = "none";
+                errorElement.textContent = "كلمة المرور خاطئة! حاول مرة أخرى.";
+                shakeInput();
+            }
+        }
+        
+        function shakeInput() {
+            const input = document.getElementById("passwordInput");
+            input.style.animation = "shake 0.5s";
+            setTimeout(() => {
+                input.style.animation = "";
+            }, 500);
+        }
+        
+        // تفعيل بالضغط على زر Enter
+        document.getElementById("passwordInput").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+        
+        // إضافة تأثير اهتزاز عند الخطأ
+        const style = document.createElement("style");
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                20%, 60% { transform: translateX(-5px); }
+                40%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
